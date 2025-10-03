@@ -20,7 +20,7 @@ const Header = document.querySelector(".header");
 
 const allSections = document.querySelectorAll(".section");
 
-const imgTargets = document.querySelectorAll("img [data-src]");
+const imgTargets = document.querySelectorAll("img[data-src]");
 
 btnscrollTo.addEventListener("click", function () {
   const s1coords = section1.getBoundingClientRect();
@@ -38,26 +38,33 @@ btnscrollTo.addEventListener("click", function () {
   section1.scrollIntoView({ behavior: "smooth" });
 });
 
-const randomInt = (min, max) => {
-  Math.floor(Math.random() * (max - min + 1) + min);
+// Theme toggle
+const themeToggle = document.querySelector(".theme-toggle");
+const rootElement = document.documentElement;
+
+const updateThemeToggleIcon = () => {
+  if (!themeToggle) return;
+  const isDark = rootElement.classList.contains("dark");
+  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light mode" : "Switch to dark mode"
+  );
 };
 
-const randomColor = () => {
-  `rgb(${randomInt(0, 255)},${randomInt(0, 255)},${randomInt(0, 255)})`;
-};
+// Apply stored theme preference
+(() => {
+  const stored = localStorage.getItem("theme");
+  if (stored === "dark") rootElement.classList.add("dark");
+  updateThemeToggleIcon();
+})();
 
-document.querySelector(".nav__link").addEventListener("click", function (e) {
-  this.style.backgroundColor = randomColor;
-});
-
-document.querySelector(".nav__links").addEventListener("click", function (e) {
-  this.style.backgroundColor = randomColor;
-});
-
-document.querySelector(".nav").addEventListener("click", function (e) {
-  this.style.backgroundColor = randomColor;
-  console.log("RANDOM COLORS");
-});
+themeToggle &&
+  themeToggle.addEventListener("click", () => {
+    const isDark = rootElement.classList.toggle("dark");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    updateThemeToggleIcon();
+  });
 
 //Adding an events
 // const alertH1 = (e) => {
@@ -87,22 +94,13 @@ const closeModal = () => {
   overlay.classList.add("hidden");
 };
 
-btnOpenmodal.forEach((btn) => {
-  btn.addEventListener("click", openModal);
-
-  btnClosemodal.addEventListener("click", closeModal);
-
-  overlay.addEventListener("click", closeModal);
-
-  document.addEventListener("keydown", function (e) {
-    e.preventDefault();
-
-    if (e.key === "Escape") {
-      if (!showModal.classList.contains("hidden")) {
-        closeModal();
-      }
-    }
-  });
+btnOpenmodal.forEach((btn) => btn.addEventListener("click", openModal));
+btnClosemodal.addEventListener("click", closeModal);
+overlay.addEventListener("click", closeModal);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && !showModal.classList.contains("hidden")) {
+    closeModal();
+  }
 });
 
 // Page navigation
@@ -189,9 +187,12 @@ const stickyNav = (entries) => {
   else nav.classList.remove("sticky");
 };
 
+// Account for nav height when triggering sticky state
+const navHeight = nav.getBoundingClientRect().height;
 const headerObserver = new IntersectionObserver(stickyNav, {
   root: null,
   threshold: 0,
+  rootMargin: `-${navHeight}px`,
 });
 headerObserver.observe(Header);
 
@@ -261,10 +262,10 @@ slides.forEach((_, i) => {
 const dots = document.querySelectorAll(".dots__dot");
 
 const activateDot = (slide) => {
-  dots.forEach((dot) => dot.classList.remove("active"));
+  dots.forEach((dot) => dot.classList.remove("dots__dot--active"));
   document
     .querySelector(`.dots__dot[data-slide="${slide}"]`)
-    .classList.add("active");
+    .classList.add("dots__dot--active");
 };
 
 const goToSlide = (slide) => {

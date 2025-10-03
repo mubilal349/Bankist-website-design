@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link rel="shortcut icon" type="image/png" href="img/icon.png" />
+    <link rel="shortcut icon" type="image/png" href="images/icon.png" />
 
     <link
       href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600&display=swap"
@@ -17,7 +17,7 @@
   </head>
   <body>
     <header class="header">
-      <nav class="nav sticky">
+      <nav class="nav">
         <img
           src="images/logo.png"
           alt="Bankist logo"
@@ -43,6 +43,9 @@
               >Open account</a
             >
           </li>
+          <li class="nav__item nav__item--theme">
+            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+          </li>
         </ul>
       </nav>
 
@@ -61,7 +64,7 @@
         </h4>
         <button class="btn--text btn--scroll-to">Learn more &DownArrow;</button>
         <img
-          src="../Bankist/images/hero.png"
+          src="images/hero.png"
           class="header__img"
           alt="Minimalist bank items"
         />
@@ -79,7 +82,7 @@
       <div class="features">
         <img
           src="images/digital-lazy.jpg"
-          data-src="img/digital.jpg"
+          data-src="images/digital.jpg"
           alt="Computer"
           class="features__img lazy-img"
         />
@@ -112,14 +115,14 @@
         </div>
         <img
           src="images/grow-lazy.jpg"
-          data-src="img/grow.jpg"
+          data-src="images/grow.jpg"
           alt="Plant"
           class="features__img lazy-img"
         />
 
         <img
           src="images/card-lazy.jpg"
-          data-src="img/card.jpg"
+          data-src="images/card.jpg"
           alt="Credit card"
           class="features__img lazy-img"
         />
@@ -352,6 +355,5 @@
     </div>
     <div class="overlay hidden"></div>
 
-    <script src="../Bankist/script.js"></script>
   </body>
 </html>
